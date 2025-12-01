@@ -21,7 +21,7 @@
 #############################################################################
 
 # Relative source sub directory
-SOURCE_DIR="flac/"
+SOURCE_DIR="Music/flac/"
 
 # Relative output sub directory
 DEST_DIR="mp3-from-flac/"
@@ -32,7 +32,7 @@ DEST_DIR="mp3-from-flac/"
 #LAME_QUALITY_P2="0"
 # For CBR
 LAME_QUALITY_P1="-ab"
-LAME_QUALITY_P2="192k"
+LAME_QUALITY_P2="320k"
 
 #############################################################################
 # Check required tools
@@ -41,7 +41,7 @@ LAME_QUALITY_P2="192k"
 
 command -v parallel >/dev/null 2>&1 || { echo >&2 "GNU parallel not found.  Aborting."; exit 1; }
 parallel --no-notice --link echo ::: A B C ::: D E F >/dev/null 2>&1 || { echo >&2 "GNU parallel found, but verion < 20160422.  Aborting."; exit 1; }
-command -v avconv  >/dev/null 2>&1 || { echo >&2 "avconv not found.  Aborting."; exit 1; }
+command -v ffmpeg  >/dev/null 2>&1 || { echo >&2 "ffmpeg not found.  Aborting."; exit 1; }
 
 # Set IO priority to idle
 ionice -c3 -p $$
@@ -104,6 +104,6 @@ if [ ${#mp3s[@]} -eq 0 ]; then
 fi
 
 parallel --no-notice -k --link -q --progress \
-	::: avconv ::: -y ::: -v ::: error ::: -i ::: "${flacs[@]}" ::: -codec:a ::: libmp3lame :::\
+	::: ffmpeg ::: -y ::: -v ::: error ::: -i ::: "${flacs[@]}" ::: -codec:a ::: libmp3lame :::\
 	"${LAME_QUALITY_P1}" ::: "${LAME_QUALITY_P2}" ::: "${mp3s[@]}"
 
