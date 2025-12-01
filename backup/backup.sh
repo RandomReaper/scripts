@@ -73,6 +73,11 @@ RSYNC_FLAGS+=("--hard-links")
 # Manage sparse files
 RSYNC_FLAGS+=("--sparse")
 
+# Manage "sudo rsync on the remote"
+if [ -n "$RSYNC_SUDO_REMOTE" ]; then
+	RSYNC_FLAGS+=('--rsync-path=sudo rsync')
+fi
+
 # Exclude dirs from config file
 
 # Now ignore those path..
