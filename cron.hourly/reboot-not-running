@@ -8,14 +8,14 @@
 # letting some time to fix the problem between reboots. Make sure the script
 # belongs to root and is executable (chmod 755 file and chown root:root file)
 #
-# Example, check if cii_MBUS is running :
-# EXEC_NAME="cii_MBUS"
+# Example, check if toto is running :
+# EXEC_NAME="toto"
 #
 
 #!/bin/sh
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
-EXEC_NAME="cii_MBUS"
+EXEC_NAME="toto"
 
 pidof $EXEC_NAME
 
