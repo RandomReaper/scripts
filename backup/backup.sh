@@ -7,7 +7,7 @@
 #
 # \url https://github.com/RandomReaper/scripts
 #
-# Copyright (c) 2017-2019 Marc Pignat
+# Copyright (c) 2017-2026 Marc Pignat
 # SPDX-License-Identifier: 	Apache-2.0
 # License-Filename: LICENSE
 #
@@ -117,6 +117,7 @@ VERBOSE=${VERBOSE:-"0"}
 
 if [ "$VERBOSE" != "0" ]; then
 	RSYNC_FLAGS+=("--verbose")
+	RSYNC_FLAGS+=("--itemize-changes")
 fi
 
 $SIM echo "Backup start : $(date '+%F %T') DESTINATION_DIR:$DESTINATION_DIR"
