@@ -46,10 +46,5 @@ SOURCE_DIRS+=("/srv/")
 
 EXCLUDE_SOURCE_DIRS+=("/var/lib/nagios3/spool/checkresults")
 
-# RSYNC_VERBOSE
-#
-# Set to 1 to enable rsync --verbose
-# RSYNC_VERBOSE=0
-
 #
 #############################################################################
