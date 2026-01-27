@@ -36,7 +36,8 @@ DESTINATION_PARTITION=""
 DESTINATION_DIR=""
 RSYNC_SSH_OPTIONS=""
 
-source $CONFIG_FILE
+# shellcheck source=backup.cfg.sample-remote
+source "$CONFIG_FILE"
 
 if [ ${#SOURCE_DIRS[@]} -eq 0 ] && [ ${#SOURCE_DIRS_REMOTE[@]} -eq 0 ]; then
 	echo "SOURCE_DIRS and SOURCE_DIRS_REMOTE are both empty, nothing to do"
@@ -123,12 +124,12 @@ fi
 $SIM echo "Backup start : $(date '+%F %T') DESTINATION_DIR:$DESTINATION_DIR"
 
 if [ "$DESTINATION_PARTITION" != "" ]; then
-	echo mounting $DESTINATION_PARTITION
+	echo mounting "$DESTINATION_PARTITION"
 
-	$SIM mount -o noatime $DESTINATION_PARTITION $DESTINATION_DIR
-	if [ $? -ne 0 ]; then
+	if ! $SIM mount -o noatime "$DESTINATION_PARTITION" "$DESTINATION_DIR"
+	then
 		echo mounting failed, exiting
-		exit -1
+		exit 1
 	fi
 fi
 
@@ -147,11 +148,11 @@ do
 	$SIM rsync "${RSYNC_FLAGS[@]}" "$SRC" "$DESTINATION_DIR/$DST_DIR"
 done
 
-$SIM df -h $DESTINATION_DIR
+$SIM df -h "$DESTINATION_DIR"
 
 if [ "$DESTINATION_PARTITION" != "" ]; then
-	echo unmounting $DESTINATION_PARTITION
-	$SIM umount $DESTINATION_PARTITION
+	echo unmounting "$DESTINATION_PARTITION"
+	$SIM umount "$DESTINATION_PARTITION"
 fi
 
 $SIM echo "Backup end : $(date '+%F %T')"
