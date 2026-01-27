@@ -36,6 +36,6 @@ do
   fi
 
   pushd "$i" || { echo "pushd $i failed"; exit 1; }
-  "$SIM" SIM="$SIM" VERBOSE="$VERBOSE" "$BACKUP_SCRIPT_DIR"/backup.sh
+  $SIM SIM="$SIM" VERBOSE="$VERBOSE" "$BACKUP_SCRIPT_DIR"/backup.sh
   popd || { echo "popd failed"; exit 1; }
 done
