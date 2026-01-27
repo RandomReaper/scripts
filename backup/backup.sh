@@ -7,7 +7,7 @@
 #
 # \url https://github.com/RandomReaper/scripts
 #
-# Copyright (c) 2017-2019 Marc Pignat
+# Copyright (c) 2017-2026 Marc Pignat
 # SPDX-License-Identifier: 	Apache-2.0
 # License-Filename: LICENSE
 #
@@ -35,6 +35,7 @@ EXCLUDE_SOURCE_DIRS=()
 DESTINATION_PARTITION=""
 DESTINATION_DIR=""
 RSYNC_SSH_OPTIONS=""
+RSYNC_VERBOSE=0
 
 source $CONFIG_FILE
 
@@ -55,6 +56,10 @@ fi
 # RSYNC_FLAGS -> Flags used by rsync for xfer
 #
 RSYNC_FLAGS=()
+
+if [ "$RSYNC_VERBOSE" -eq "1" ]; then
+	RSYNC_FLAGS+=("--verbose")
+fi
 
 # Make sure rsync don't cross file system boundaries
 RSYNC_FLAGS+=("--one-file-system")

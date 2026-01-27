@@ -56,10 +56,14 @@ EXCLUDE_SOURCE_DIRS+=("/var/lib/nagios3/spool/checkresults")
 
 # RSYNC_SUDO_REMOTE
 #
-# Set to one to enable remote command to "sudo rsync"
+# Set to 1 to enable remote command to "sudo rsync"
 # RSYNC_SUDO_REMOTE=1
 RSYNC_SUDO_REMOTE=1
 
+# RSYNC_VERBOSE
+#
+# Set to 1 to enable rsync --verbose
+# RSYNC_VERBOSE=0
 
 #
 #############################################################################
